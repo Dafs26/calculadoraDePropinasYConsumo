@@ -1,11 +1,15 @@
+import { useMemo } from "react"
 import { formatCurrency } from "../helpers"
 import type { OrderItem } from "../types"
 
 type OrderTotalsProps ={
-	order : OrderItem[]
+	order : OrderItem[],
+	tip : number,
 }
-export default function OrderTotals({order} : OrderTotalsProps) {
-	const subtotalAmount =  order.reduce((total,item) => total + (item.price*item.quantity), 0)
+export default function OrderTotals({order, tip} : OrderTotalsProps) {
+	const subtotalAmount =  useMemo(() => order.reduce((total,item) => total + (item.price*item.quantity), 0),[order])
+	const tipAmount = useMemo(() => subtotalAmount * tip, [order,tip])
+	const totalAmount = useMemo(() => subtotalAmount + tipAmount, [order, tip])
 	return (
 	<>
 		<div className="space-y-3">
@@ -14,10 +18,10 @@ export default function OrderTotals({order} : OrderTotalsProps) {
 				<span className="font-bold">{formatCurrency(subtotalAmount)}</span>
 			</p>
 			<p>Propina: {''}
-				<span className="font-bold">$0</span>
+				<span className="font-bold">{formatCurrency(tipAmount)}</span>
 			</p>
 			<p>Total a Pagar: {''}
-				<span className="font-bold">$0</span>
+				<span className="font-bold">{formatCurrency(totalAmount)}</span>
 			</p>
 		</div>
 
@@ -27,7 +31,3 @@ export default function OrderTotals({order} : OrderTotalsProps) {
 	</>
 	)
 }
-function useMemo(arg0: () => number, arg1: OrderItem[][]) {
-	throw new Error("Function not implemented.")
-}
-
