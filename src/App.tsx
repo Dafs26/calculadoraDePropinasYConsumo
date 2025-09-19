@@ -6,7 +6,7 @@ import { menuItems} from "./data/db"
 import useOrder from "./hooks/useOrder"
 
 function App() {
-  const {order, tip, setTip, addItem, removeItem} = useOrder()
+  const {order, tip, setTip, addItem, removeItem, placeOrder} = useOrder()
   return (
     <>
       <header className="bg-teal-400 py-5">
@@ -33,11 +33,13 @@ function App() {
             removeItem = {removeItem}
           />
           <TipPercentageForm
+          	tip = {tip}
             setTip={setTip}
           />
           <OrderTotals
             order = {order}
             tip={tip}
+            placeOrder = {placeOrder}
           />
 
         </div>
